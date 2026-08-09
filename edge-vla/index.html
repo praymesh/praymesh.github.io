@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMBAT — Slides</title>
+
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden;background:#17171a;
+    font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#eee}
+
+  /* stage gives the 3D depth for the turn */
+  #stage{position:absolute;inset:0 0 52px 0;display:flex;align-items:center;
+    justify-content:center;padding:18px;perspective:2400px}
+
+  #book{position:relative}
+  #under,#over{position:absolute;inset:0}
+  #over{transform-origin:left center;backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;will-change:transform}
+  #book canvas{display:block;width:100%;height:100%;background:#fff;
+    box-shadow:0 8px 34px rgba(0,0,0,.55)}
+
+  /* shadow that sweeps across the turning page */
+  #glare{position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+
+  .zone{position:absolute;top:0;bottom:52px;width:26%;z-index:5;
+    border:0;background:transparent;cursor:pointer}
+  #prevZone{left:0}
+  #nextZone{right:0}
+
+  #bar{position:absolute;left:0;right:0;bottom:0;height:52px;z-index:10;
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    background:#0e0e10;border-top:1px solid #292930}
+  #bar button,#bar a{font:inherit;color:#eee;background:transparent;border:1px solid #3a3a42;
+    border-radius:4px;padding:6px 12px;cursor:pointer;text-decoration:none}
+  #bar button:hover:not(:disabled),#bar a:hover{background:#25252b}
+  #bar button:disabled{opacity:.3;cursor:default}
+  #count{min-width:84px;text-align:center;color:#aaa;font-variant-numeric:tabular-nums}
+  #dl{position:absolute;right:14px}
+
+  #msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#aaa}
+  #fallback{display:none;position:absolute;inset:0}
+  #fallback iframe{width:100%;height:100%;border:0;background:#fff}
+
+  @media (max-width:700px){#dl{display:none}.zone{width:32%}}
+  @media (prefers-reduced-motion:reduce){#over{transition:none !important}}
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="book">
+    <div id="under"></div>
+    <div id="over"><div id="glare"></div></div>
+  </div>
+</div>
+
+<button class="zone" id="prevZone" aria-label="Previous page"></button>
+<button class="zone" id="nextZone" aria-label="Next page"></button>
+
+<div id="bar">
+  <button id="prev">‹ Prev</button>
+  <span id="count">—</span>
+  <button id="next">Next ›</button>
+  <a id="dl" href="deck.pdf" download>Download</a>
+</div>
+
+<div id="msg">Loading…</div>
+<div id="fallback"><iframe src="deck.pdf" title="Slides"></iframe></div>
+
+<script type="module">
+/* ===== your PDF filename ===== */
+const PDF_URL = "deck.pdf";
+const FLIP_MS = 520;
+/* ============================= */
+
+const CDN = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.149/build/";
+const $ = id => document.getElementById(id);
+const stage = $("stage"), book = $("book"), under = $("under"), over = $("over"), glare = $("glare");
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+let pdf, page = 1, total = 0, busy = false;
+
+const fail = () => { $("msg").style.display = "none"; $("fallback").style.display = "block"; };
+const guard = setTimeout(() => { if (!pdf) fail(); }, 12000);
+
+async function renderPage(n){
+  const p = await pdf.getPage(n);
+  const base = p.getViewport({ scale: 1 });
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const fit = Math.min((stage.clientWidth - 36) / base.width,
+                       (stage.clientHeight - 36) / base.height);
+  const vp = p.getViewport({ scale: fit * dpr });
+
+  const c = document.createElement("canvas");
+  c.width = Math.round(vp.width);
+  c.height = Math.round(vp.height);
+  await p.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+
+  book.style.width  = Math.round(vp.width / dpr) + "px";
+  book.style.height = Math.round(vp.height / dpr) + "px";
+  return c;
+}
+
+function turn(from, to){
+  return new Promise(res => {
+    over.style.transition = "none";
+    over.style.transform = `rotateY(${from}deg)`;
+    glare.style.transition = "none";
+    glare.style.opacity = from === 0 ? "0" : "1";
+
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const ease = "cubic-bezier(.45,.05,.3,1)";
+      over.style.transition = `transform ${FLIP_MS}ms ${ease}`;
+      glare.style.transition = `opacity ${FLIP_MS}ms ${ease}`;
+      over.style.transform = `rotateY(${to}deg)`;
+      glare.style.opacity = to === 0 ? "0" : "1";
+    }));
+
+    const done = e => {
+      if (e && e.propertyName !== "transform") return;
+      over.removeEventListener("transitionend", done);
+      clearTimeout(t);
+      res();
+    };
+    const t = setTimeout(done, FLIP_MS + 140);
+    over.addEventListener("transitionend", done);
+  });
+}
+
+function settle(n){
+  page = n;
+  $("count").textContent = `${n} / ${total}`;
+  $("prev").disabled = n === 1;
+  $("next").disabled = n === total;
+  busy = false;
+}
+
+async function go(dir){
+  const n = page + dir;
+  if (!pdf || busy || n < 1 || n > total) return;
+  busy = true;
+
+  const next = await renderPage(n);
+  const cur = over.querySelector("canvas");
+
+  if (reduce || !cur){
+    over.replaceChildren(glare, next);
+    under.replaceChildren();
+    over.style.transition = "none";
+    over.style.transform = "rotateY(0deg)";
+    return settle(n);
+  }
+
+  if (dir > 0){
+    under.replaceChildren(next);          // new page waits underneath
+    await turn(0, -180);                  // current page turns away
+    over.replaceChildren(glare, next);    // adopt it
+    under.replaceChildren();
+  } else {
+    under.replaceChildren(cur);           // current page drops underneath
+    over.replaceChildren(glare, next);
+    await turn(-180, 0);                  // previous page turns back in
+    under.replaceChildren();
+  }
+  over.style.transition = "none";
+  over.style.transform = "rotateY(0deg)";
+  glare.style.opacity = "0";
+  settle(n);
+}
+
+(async () => {
+  const lib = await import(CDN + "pdf.min.mjs");
+  lib.GlobalWorkerOptions.workerSrc = CDN + "pdf.worker.min.mjs";
+
+  pdf = await lib.getDocument({ url: PDF_URL }).promise;
+  clearTimeout(guard);
+  total = pdf.numPages;
+  $("msg").style.display = "none";
+
+  page = 0;
+  await go(1);                            // always opens on page 1
+
+  $("prev").onclick = $("prevZone").onclick = () => go(-1);
+  $("next").onclick = $("nextZone").onclick = () => go(1);
+
+  addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey) return;
+    if (["ArrowRight","ArrowDown","PageDown"," "].includes(e.key)) { e.preventDefault(); go(1); }
+    else if (["ArrowLeft","ArrowUp","PageUp"].includes(e.key))     { e.preventDefault(); go(-1); }
+  });
+
+  addEventListener("wheel", e => {
+    if (busy) return;
+    if (e.deltaY > 30) go(1); else if (e.deltaY < -30) go(-1);
+  }, { passive: true });
+
+  let x0 = null;
+  addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+    x0 = null;
+  }, { passive: true });
+
+  let t;
+  addEventListener("resize", () => {
+    clearTimeout(t);
+    t = setTimeout(async () => {
+      if (busy) return;
+      busy = true;
+      const c = await renderPage(page);
+      over.replaceChildren(glare, c);
+      busy = false;
+    }, 200);
+  });
+})().catch(e => { console.error(e); fail(); });
+</script>
+
+<script nomodule>
+  document.getElementById("msg").style.display = "none";
+  document.getElementById("fallback").style.display = "block";
+</script>
+
+<noscript><div id="nojs" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+  <a href="deck.pdf" style="color:#8ab4f8">Open the PDF</a></div></noscript>
+
+</body>
+</html>
