@@ -2,19 +2,49 @@
 const themeToggle = document.getElementById('themeToggle');
 const htmlElement = document.documentElement;
 
-// Check for saved theme preference or default to dark mode
-const currentTheme = localStorage.getItem('theme') || 'dark';
-htmlElement.setAttribute('data-theme', currentTheme);
+// Themes cycle light -> dark -> funky -> light.
+// The button shows the theme you'll switch to next.
+const THEME_ORDER = ['light', 'dark', 'funky'];
+const THEME_ICONS = { light: 'fa-sun', dark: 'fa-moon', funky: 'fa-palette' };
+
+
+// theme.js has already applied the saved or system theme in <head>
+const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
 updateThemeIcon(currentTheme);
+
+function setTheme(theme) {
+    if (window.applyTheme) {
+        window.applyTheme(theme);
+    } else {
+        htmlElement.setAttribute('data-theme', theme);
+    }
+    updateThemeIcon(theme);
+}
+
+function savedTheme() {
+    try {
+        return localStorage.getItem('theme');
+    } catch (e) {
+        return null;
+    }
+}
+
+// Follow system theme changes until the visitor picks a theme themselves
+if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+        if (savedTheme()) return;
+        setTheme(e.matches ? 'light' : 'dark');
+    });
+}
 
 // Theme toggle event listener
 themeToggle.addEventListener('click', () => {
-    const currentTheme = htmlElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-    
-    htmlElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateThemeIcon(newTheme);
+    const newTheme = nextTheme(htmlElement.getAttribute('data-theme'));
+
+    setTheme(newTheme);
+    try {
+        localStorage.setItem('theme', newTheme);
+    } catch (e) {}
     
     // Add a subtle animation
     themeToggle.style.transform = 'rotate(360deg)';
@@ -23,16 +53,18 @@ themeToggle.addEventListener('click', () => {
     }, 300);
 });
 
-// Update theme icon
+function nextTheme(theme) {
+    const i = THEME_ORDER.indexOf(theme);
+    return THEME_ORDER[(i + 1) % THEME_ORDER.length];
+}
+
 function updateThemeIcon(theme) {
     const icon = themeToggle.querySelector('i');
-    if (theme === 'dark') {
-        icon.classList.remove('fa-moon');
-        icon.classList.add('fa-sun');
-    } else {
-        icon.classList.remove('fa-sun');
-        icon.classList.add('fa-moon');
-    }
+    const next = nextTheme(theme);
+    icon.classList.remove(...Object.values(THEME_ICONS));
+    icon.classList.add(THEME_ICONS[next]);
+    themeToggle.title = 'Switch to ' + next + ' theme';
+    themeToggle.setAttribute('aria-label', 'Switch to ' + next + ' theme');
 }
 
 // Smooth scroll for anchor links
@@ -203,15 +235,6 @@ if (hamburger && navMenu) {
         }
     });
 }
-
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s ease';
-        document.body.style.opacity = '1';
-    }, 100);
-});
 
 // Typing effect for hero title
 if (document.getElementById('typed-text')) {

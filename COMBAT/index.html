@@ -8,38 +8,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>COMBAT: Conditional World Models for Behavioral Agent Training</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
   <link rel="icon" href="./static/images/favicon.png" type="image/png">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <!-- Shares the theme choice with the rest of praymesh.github.io -->
+  <script src="../theme.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
   <style>
+    body,
+    .hero,
+    .section,
+    .footer {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
     #dark-mode-toggle {
       position: fixed;
       top: 1rem;
@@ -47,7 +35,7 @@
       z-index: 9999;
       background: #363636;
       color: #fff;
-      border: none;
+      border: 1px solid transparent;
       border-radius: 50px;
       padding: 0.45rem 1rem;
       font-size: 0.85rem;
@@ -59,21 +47,34 @@
       transition: background 0.2s;
     }
     #dark-mode-toggle:hover { background: #222; }
-    body.dark-mode { background: #121212; color: #e0e0e0; }
-    body.dark-mode .hero { background: #1a1a1a; }
-    body.dark-mode .hero.is-light { background: #1e1e1e; }
-    body.dark-mode .section { background: #121212; }
-    body.dark-mode .title,
-    body.dark-mode .subtitle { color: #f0f0f0; }
-    body.dark-mode .publication-title { color: #ffffff; }
-    body.dark-mode .content p { color: #cccccc; }
-    body.dark-mode .content a { color: #7eb8f7; }
-    body.dark-mode .footer { background: #1a1a1a; color: #aaa; }
-    body.dark-mode .footer a { color: #7eb8f7; }
-    body.dark-mode pre, body.dark-mode code { background: #1e1e1e; color: #d4d4d4; }
-    body.dark-mode .button.is-dark { background: #333; }
-    body.dark-mode #dark-mode-toggle { background: #f5f5f5; color: #121212; }
-    body.dark-mode #dark-mode-toggle:hover { background: #ddd; }
+
+    /* Dark theme: same charcoal palette as the main site */
+    html[data-theme="dark"] { background: #18191c; color-scheme: dark; }
+    html[data-theme="dark"] body { background: #18191c; color: #aeaeb6; }
+    html[data-theme="dark"] .hero,
+    html[data-theme="dark"] .section { background: #18191c; }
+    html[data-theme="dark"] .title,
+    html[data-theme="dark"] .subtitle,
+    html[data-theme="dark"] .content strong { color: #d9d9de; }
+    html[data-theme="dark"] .content p,
+    html[data-theme="dark"] .publication-authors { color: #aeaeb6; }
+    html[data-theme="dark"] .content a,
+    html[data-theme="dark"] .footer a,
+    html[data-theme="dark"] .publication-authors a { color: #93b1e0 !important; }
+    html[data-theme="dark"] .footer { background: #1c1d21; color: #7e7e87; }
+    html[data-theme="dark"] .footer .content p { color: #7e7e87; }
+    html[data-theme="dark"] .footer .icon-link { color: #d9d9de !important; }
+    html[data-theme="dark"] pre { background: #232428; color: #d4d4d8; border: 1px solid rgba(255,255,255,0.07); }
+    html[data-theme="dark"] pre code { background: transparent; color: inherit; }
+    html[data-theme="dark"] .button.is-dark { background: #d9d9de; color: #18191c; }
+    html[data-theme="dark"] .button.is-dark:hover { background: #b4c6e6; color: #18191c; }
+    html[data-theme="dark"] .model-figure { filter: brightness(0.88); }
+    html[data-theme="dark"] #dark-mode-toggle {
+      background: #232428;
+      color: #d9d9de;
+      border-color: rgba(255,255,255,0.12);
+    }
+    html[data-theme="dark"] #dark-mode-toggle:hover { background: #2b2c31; }
   </style>
 </head>
 <body>
@@ -91,24 +92,24 @@
             <span class="author-block">
               <a href="https://anm-ol.github.io/">Anmol Agarwal</a><sup>1,2</sup>,</span>
             <span class="author-block">
-              <a href="https://github.com/Summer193-hash">Sumer Singh</a><sup>2*</sup>,</span>
-            <span class="author-block">
               <a href="https://praymesh.github.io/">Pranay Meshram</a><sup>2*</sup>,
             </span>
+            <span class="author-block">
+              <a href="https://github.com/Summer193-hash">Sumer Singh</a><sup>2*</sup>,</span>
             <span class="author-block">
               <a href="https://www.linkedin.com/in/saurav-suman-a113362a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">Saurav Suman</a><sup>2*</sup>,
             </span>
             <span class="author-block">
-              <a href="#">Andrew Lapp</a><sup>1</sup>,
+              Andrew Lapp<sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="#">Shahbuland Matiana</a><sup>1</sup>,
+              Shahbuland Matiana<sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="#">Louis Castricato</a><sup>1</sup>,
+              Louis Castricato<sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="#">Spencer Frazier</a><sup>1</sup>
+              Spencer Frazier<sup>1</sup>
             </span>
           </div>
 
@@ -124,7 +125,7 @@
             <div class="publication-links">
               <!-- PDF Link. -->
               <span class="link-block">
-                <a href="#"
+                <a href="https://arxiv.org/pdf/2603.00825" target="_blank"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -133,33 +134,13 @@
                 </a>
               </span>
               <span class="link-block">
-                <a href="#"
+                <a href="https://arxiv.org/abs/2603.00825" target="_blank"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="ai ai-arxiv"></i>
                   </span>
                   <span>arXiv</span>
                 </a>
-              </span>
-              <!-- Video Link. -->
-              <span class="link-block">
-                <a href="#"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-youtube"></i>
-                  </span>
-                  <span>Video</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="#"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
               </span>
             </div>
 
@@ -174,7 +155,7 @@
   <div class="container is-max-desktop">
     <div class="hero-body">
       <video id="teaser" autoplay muted loop playsinline height="100%">
-        <source src="./assets\Media2.mp4"
+        <source src="./assets/Media2.mp4"
                 type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered">
@@ -182,63 +163,6 @@
         trained on the 1v1 fighting game Tekken 3, simulating a dynamic opponent
         that reacts to player actions using a 1.2B parameter Diffusion Transformer.
       </h2>
-    </div>
-  </div>
-</section>
-
-<section class="hero is-light is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-steve">
-          <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/steve.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-chair-tp">
-          <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/chair-tp.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-shiba">
-          <video poster="" id="shiba" autoplay controls muted loop playsinline height="100%">
-            <source src="./assets/Cover_Page.drawio1.png"
-                    type="image/png">
-          </video>
-        </div>
-        <div class="item item-fullbody">
-          <video poster="" id="fullbody" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/fullbody.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-blueshirt">
-          <video poster="" id="blueshirt" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/blueshirt.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-mask">
-          <video poster="" id="mask" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/mask.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-coffee">
-          <video poster="" id="coffee" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/coffee.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-toby">
-          <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/toby2.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -281,128 +205,20 @@
     </div>
     <!--/ Abstract. -->
 
-    <!-- Paper video. -->
+    <!-- Model figure. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Model</h2>
-        <div class="publication-video">
-            <img src="./assets/Cover_Page.drawio1.png" alt="COMBAT Model Overview" style="width: 100%; height: auto;">
-        </div>
+        <img src="./assets/Cover_Page.drawio1.png" alt="COMBAT Model Overview" class="model-figure" style="width: 100%; height: auto; border-radius: 10px;">
       </div>
     </div>
-    <!--/ Paper video. -->
+    <!--/ Model figure. -->
   </div>
 </section>
 
 
 <section class="section">
   <div class="container is-max-desktop">
-
-    <div class="columns is-centered">
-
-      <!-- Gameplay Demonstrations. -->
-      <div class="column">
-        <div class="content">
-          <h2 class="title is-3">Gameplay Demonstrations</h2>
-          <p>
-            <span class="dnerf">COMBAT</span> generates plausible, temporally consistent
-            gameplay frames conditioned on player inputs, producing high-quality real-time
-            video of the Tekken 3 environment.
-          </p>
-          <video id="dollyzoom" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/dollyzoom-stacked.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-      </div>
-      <!--/ Gameplay Demonstrations. -->
-
-      <!-- Emergent Agent Behavior. -->
-      <div class="column">
-        <h2 class="title is-3">Emergent Agent Behavior</h2>
-        <div class="columns is-centered">
-          <div class="column content">
-            <p>
-              Without explicit supervision of the opponent's policy, <span class="dnerf">COMBAT</span>
-              learns sophisticated reactive behaviors purely from single-player gameplay data,
-              demonstrating emergent intelligence in the simulated opponent.
-            </p>
-            <video id="matting-video" controls playsinline height="100%">
-              <source src="./static/videos/matting.mp4"
-                      type="video/mp4">
-            </video>
-          </div>
-
-        </div>
-      </div>
-    </div>
-    <!--/ Matting. -->
-
-    <!-- Animation. -->
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-3">Action-Conditioned Generation</h2>
-
-        <!-- Interpolating. -->
-        <h3 class="title is-4">Latent State Interpolation</h3>
-        <div class="content has-text-justified">
-          <p>
-            We can smoothly interpolate between latent game states encoded by our deep compression
-            autoencoder. Use the slider here to linearly interpolate between two game states,
-            revealing the continuity of the learned latent space.
-          </p>
-        </div>
-        <div class="columns is-vcentered interpolation-panel">
-          <div class="column is-3 has-text-centered">
-            <img src="./static/images/interpolate_start.jpg"
-                 class="interpolation-image"
-                 alt="Interpolate start reference image."/>
-            <p>Start Frame</p>
-          </div>
-          <div class="column interpolation-video-column">
-            <div id="interpolation-image-wrapper">
-              Loading...
-            </div>
-            <input class="slider is-fullwidth is-large is-info"
-                   id="interpolation-slider"
-                   step="1" min="0" max="100" value="0" type="range">
-          </div>
-          <div class="column is-3 has-text-centered">
-            <img src="./static/images/interpolate_end.jpg"
-                 class="interpolation-image"
-                 alt="Interpolation end reference image."/>
-            <p class="is-bold">End Frame</p>
-          </div>
-        </div>
-        <br/>
-        <!--/ Interpolating. -->
-
-        <!-- Re-rendering. -->
-        <h3 class="title is-4">Rollout Replay</h3>
-        <div class="content has-text-justified">
-          <p>
-            Using <span class="dnerf">COMBAT</span>, we can replay full gameplay rollouts
-            generated entirely by the world model, demonstrating coherent long-horizon simulation
-            with reactive opponent behavior.
-          </p>
-        </div>
-        <div class="content has-text-centered">
-          <video id="replay-video"
-                 controls
-                 muted
-                 preload
-                 playsinline
-                 width="75%">
-            <source src="./static/videos/replay.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-        <!--/ Re-rendering. -->
-
-      </div>
-    </div>
-    <!--/ Animation. -->
-
 
     <!-- Concurrent Work. -->
     <div class="columns is-centered">
@@ -450,7 +266,7 @@ title={{COMBAT}: Conditional World Models for Behavioral Agent Training},
 author={Anmol Agarwal and Pranay Meshram and Sumer Singh and Saurav Suman and Andrew Lapp and Shahbuland Matiana and Louis Castricato and Spencer Frazier},
 booktitle={1st Workshop on Reliable and Interactive World Model in Computer Vision Non Archival},
 year={2025},
-url={https://openreview.net/forum?id=i7afmqzE4b}
+url={https://arxiv.org/abs/2603.00825}
 }</code></pre>
   </div>
 </section>
@@ -459,11 +275,8 @@ url={https://openreview.net/forum?id=i7afmqzE4b}
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
-      <a class="icon-link" href="#">
+      <a class="icon-link" href="https://arxiv.org/pdf/2603.00825">
         <i class="fas fa-file-pdf"></i>
-      </a>
-      <a class="icon-link" href="#" class="external-link">
-        <i class="fab fa-github"></i>
       </a>
     </div>
     <div class="columns is-centered">
@@ -484,25 +297,37 @@ url={https://openreview.net/forum?id=i7afmqzE4b}
   </div>
 </footer>
 
-<button id="dark-mode-toggle" onclick="toggleDark()">
+<button id="dark-mode-toggle" onclick="toggleDark()" aria-label="Toggle dark mode">
   <span id="dm-icon">🌙</span> <span id="dm-label">Dark</span>
 </button>
 
 <script>
-  function toggleDark() {
-    const isDark = document.body.classList.toggle('dark-mode');
-    document.getElementById('dm-icon').textContent = isDark ? '☀️' : '🌙';
-    document.getElementById('dm-label').textContent = isDark ? 'Light' : 'Dark';
-    localStorage.setItem('combat-dark', isDark ? '1' : '0');
-  }
-  (function() {
-    if (localStorage.getItem('combat-dark') === '1') {
-      document.body.classList.add('dark-mode');
-      document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('dm-icon').textContent = '☀️';
-        document.getElementById('dm-label').textContent = 'Light';
-      });
+  (function () {
+    var root = document.documentElement;
+
+    function isDark() {
+      return root.getAttribute('data-theme') === 'dark';
     }
+
+    function renderToggle() {
+      document.getElementById('dm-icon').textContent = isDark() ? '☀️' : '🌙';
+      document.getElementById('dm-label').textContent = isDark() ? 'Light' : 'Dark';
+    }
+
+    window.toggleDark = function () {
+      var next = isDark() ? 'light' : 'dark';
+      if (window.applyTheme) {
+        window.applyTheme(next);
+      } else {
+        root.setAttribute('data-theme', next);
+      }
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      renderToggle();
+    };
+
+    renderToggle();
   })();
 </script>
 </body>

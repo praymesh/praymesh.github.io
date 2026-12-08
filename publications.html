@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Publications - Pranay</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -16,42 +17,32 @@
         }
 
         .year-title {
-            font-size: 2rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: var(--text-primary);
-            margin-bottom: 2rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--border-color);
-            display: inline-block;
+            margin-bottom: 1rem;
         }
 
         .publication-card {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--glass-border);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s ease;
         }
 
         .publication-card:hover {
-            transform: translateX(10px) scale(1.02);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--text-primary);
+            border-color: var(--text-secondary);
         }
 
         .pub-type {
-            display: inline-block;
-            padding: 0.2rem 0.6rem;
-            background-color: var(--accent-color);
-            color: var(--accent-text);
-            border-radius: 12px;
-            font-size: 0.65rem;
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.75rem;
             font-weight: 600;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.5rem;
         }
 
         .pub-title {
@@ -109,16 +100,13 @@
         }
 
         .pub-link.doi {
-            background-color: var(--accent-color);
-            color: #000000;
-        }
-
-        [data-theme="light"] .pub-link.doi {
-            color: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
         }
 
         .pub-link.doi:hover {
-            background-color: var(--accent-hover);
+            border-color: var(--text-primary);
+            text-decoration: none;
         }
 
         .pub-link.code {
@@ -303,8 +291,12 @@
                     <p class="pub-venue">
                         International Conference on Computer Vision 2025, Workshop on Reliable and Interactive World Models (Non-Archival), 2025
                     </p>
+                    <p class="pub-venue">
+                        Cited by subsequent interactive world-model research, including Incantation (arXiv:2605.18601; NVIDIA, Matrix Team) and WorldMind (arXiv:2608.21439; Tencent).
+                    </p>
                     <div class="pub-links">
-                        <a href="https://openreview.net/forum?id=i7afmqzE4b" target="_blank" class="pub-link doi"><i class="fas fa-link"></i> OpenReview</a>
+                        <a href="https://arxiv.org/abs/2603.00825" target="_blank" class="pub-link doi"><i class="fas fa-file-alt"></i> arXiv</a>
+                        <a href="COMBAT/index.html" class="pub-link doi"><i class="fas fa-link"></i> Project Page</a>
                     </div>
                 </div>
             </div>
@@ -316,9 +308,9 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 Pranay Meshram. All rights reserved.</p>
+                <p>&copy; 2026 Pranay Meshram. All rights reserved.</p>
                 <div class="footer-meta" style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
-                    <p>Last updated: November 2025</p>
+                    <p>Last updated: December 2026</p>
                 </div>
             </div>
         </div>

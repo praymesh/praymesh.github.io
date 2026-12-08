@@ -4,276 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV - Pranay Meshram</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 1rem 2.2rem;
-            background-color: var(--text-primary);
-            color: var(--bg-primary);
-            text-decoration: none;
-            border-radius: 100px;
-            font-weight: 600;
-            font-size: 1rem;
-            font-family: 'Space Grotesk', sans-serif;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: var(--shadow-md);
-        }
-
-        .download-btn:hover {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
-        }
-
-        .cv-section {
-            padding: 2rem 0;
-        }
-
-        .section-header {
-            margin-bottom: 2rem;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-            text-align: left;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            display: inline-block;
-            position: relative;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--text-primary);
-        }
-
-        /* Experience Items - Simple List */
-        .experience-list {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .experience-item {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--glass-border);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            backdrop-filter: blur(10px);
-        }
-
-        .experience-item:hover {
-            transform: translateY(-8px) scale(1.01);
-            box-shadow: var(--shadow-md);
-            border-color: var(--text-primary);
-        }
-
-        .exp-header {
+        .cv-header {
             display: flex;
             justify-content: space-between;
-            align-items: start;
-            margin-bottom: 0.8rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 2rem;
         }
 
-        .exp-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-primary);
+        .cv-header h1 {
+            font-size: clamp(2rem, 4vw, 2.6rem);
         }
 
-        .exp-date {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .exp-org {
-            font-size: 1rem;
-            color: var(--link-color);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .exp-duration {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 0.8rem;
-        }
-
-        .exp-description {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            font-size: 0.9rem;
-            margin-bottom: 0.6rem;
-        }
-
-        /* Skills Section */
-        .skills-grid {
+        .skills {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
+            grid-template-columns: 140px 1fr;
+            gap: 0.6rem 1.5rem;
+            font-size: 0.92rem;
+            line-height: 1.6;
         }
 
-        .skill-category {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-color);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            backdrop-filter: blur(10px);
-        }
-
-        .skill-category:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--text-primary);
-        }
-
-        .skill-category h3 {
-            font-size: 1.1rem;
+        .skills dt {
             color: var(--text-primary);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .skill-category h3 i {
-            color: var(--link-color);
-            font-size: 1.2rem;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-item {
-            padding: 0.4rem 0.9rem;
-            background-color: var(--bg-accent);
-            color: var(--text-primary);
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .skill-item:hover {
-            background-color: var(--accent-color);
-            color: var(--accent-text);
-        }
-
-        /* Education Section */
-        .education-card {
-            background-color: var(--card-bg);
-            padding: 2.5rem;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--glass-border);
-            margin-bottom: 2rem;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-            backdrop-filter: blur(10px);
-        }
-
-        .education-card:hover {
-            transform: translateY(-8px) scale(1.01);
-            box-shadow: var(--shadow-md);
-            border-color: var(--text-primary);
-        }
-
-        .education-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 0.8rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .education-degree {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .education-institution {
-            font-size: 1.2rem;
-            color: var(--link-color);
             font-weight: 600;
-            margin: 0.5rem 0;
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .cv-hero {
-                padding-top: 8rem;
-            }
-
-            .cv-hero h1 {
-                font-size: 1.75rem;
-            }
-
-            .download-btn {
-                padding: 0.6rem 1.4rem;
-                font-size: 0.9rem;
-            }
-
-            .section-header h2 {
-                font-size: 1.6rem;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .experience-item {
-                padding: 1.2rem;
-            }
-
-            .exp-title {
-                font-size: 1.1rem;
-            }
-
-            .education-card {
-                padding: 1.2rem;
-            }
+        .skills dd {
+            color: var(--text-secondary);
         }
 
         @media (max-width: 480px) {
-            .cv-hero {
-                padding: 8rem 0 1.5rem;
+            .skills {
+                grid-template-columns: 1fr;
+                gap: 0.1rem;
             }
 
-            .cv-hero h1 {
-                font-size: 1.6rem;
-            }
-
-            .exp-title {
-                font-size: 1.05rem;
-            }
-
-            .education-header {
-                flex-direction: column;
-            }
-
-            .exp-header {
-                flex-direction: column;
+            .skills dd {
+                margin-bottom: 0.6rem;
             }
         }
     </style>
@@ -299,206 +70,80 @@
         </div>
     </nav>
 
-    <!-- Education Section -->
-    <section class="cv-section" style="padding-top: 8rem;">
-        <div class="container">
-            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
-                <h2>Education</h2>
-                <a href="assets\documents\resume.pdf" target="_blank" rel="noopener noreferrer" class="download-btn">
-                    <i class="fas fa-download"></i> View CV (PDF)
-                </a>
-            </div>
+    <main class="container home">
+        <div class="cv-header">
+            <h1>CV</h1>
+            <a href="assets/documents/cv.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+                <i class="fas fa-file-pdf"></i> View PDF
+            </a>
+        </div>
 
-            <div class="education-card">
-                <div class="education-header">
-                    <div>
-                        <h3 class="education-degree">Bachelor's in Data Science Engineering</h3>
-                        <p class="exp-org">Indian Institute of Science Education and Research, Bhopal (INDIA)</p>
-                    </div>
-                    <span class="exp-date">2023 - Present</span>
+        <!-- Education -->
+        <section class="home-section">
+            <h2 class="section-title">Education</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>B.S. in Data Science and Engineering</h3>
+                    <span class="entry-date">2023 – 2027 (expected)</span>
                 </div>
-                <p class="exp-description">
-                    • Coordinator of the<a href="https://eecsclub-iiserb.vercel.app/##home" class="cv-link" style="color: var(--accent-color); font-weight: 600; text-decoration: none;" target="_blank" rel="noopener">
-                     Electrical Engineering &amp; Computer Science Club, IISER-B</a><br>
-                    • Core Committee at <a href="https://www.linkedin.com/company/cnc-iiser-bhopal/posts/?f" class="cv-link" style="color: var(--accent-color); font-weight: 600; text-decoration: none;" target="_blank" rel="noopener">
-                     Computer and Networking Council, IISER-B</a><br>
-                    • Relevant Coursework: Machine Learning, Deep Learning, Computer Vision, Data Structures, Algorithms, Linear Algebra, Probability & Statistics
+                <p class="entry-org">Indian Institute of Science Education and Research Bhopal</p>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="home-section">
+            <h2 class="section-title">Experience</h2>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Project Associate</h3>
+                    <span class="entry-date">Jul 2025 – Present</span>
+                </div>
+                <p class="entry-org">
+                    Indian Institute of Technology Roorkee · Remote · with
+                    <a href="https://sites.google.com/view/gauravnayak" target="_blank" rel="noopener">Dr. Gaurav Kumar Nayak</a>
                 </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="cv-section" style="background-color: var(--bg-secondary);">
-        <div class="container">
-            <div class="section-header">
-                <h2>Experience</h2>
+                <ul>
+                    <li>Built a scene-change dataset and scene-aware re-ranking method for indoor visual place recognition.</li>
+                    <li>Designed a sparse-intervention method for removing bias from LLMs.</li>
+                    <li>Engineered an automated synthetic data pipeline with Blender/Infinigen and Flux-Fill, scaling to 190K+ annotated indoor scenes.</li>
+                </ul>
             </div>
 
-            <div class="experience-list">
-                <!-- Experience 1 -->
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3 class="exp-title">Project Intern | VITAL Lab</h3>
-                            <p class="exp-org">Indian Institute of Technology, Roorkee</p>
-                            <p class="exp-duration">Jun 2025 - Present · 5 mos</p>
-                        </div>
-                    </div>
-                    <p class="exp-description">
-                        <ul class="exp-description">
-                                <li>Developing novel methods for Visual Place Recognition (VPR) and image geolocalization under <u><a href="https://sites.google.com/view/gauravnayak" class="cv-link" style="color: var(--accent-color); font-weight: 600; text-decoration: none;" target="_blank" rel="noopener">Dr.Gaurav Kumar Nayak</a></u> </li>
-                               <!-- <li>Literature Review of existing VPR & Geolocalization techniques and datasets.</li>
-                                <li>Implementing baseline models for performance evaluation.</li>
-                                -->
-                            </ul>
-                    </p>
+            <div class="entry">
+                <div class="entry-head">
+                    <h3>Summer Research Intern</h3>
+                    <span class="entry-date">May 2025 – Jul 2025</span>
                 </div>
-
-                <!-- Experience 2 - EECS Club -->
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3 class="exp-title">EECS Club | IISER Bhopal</h3>
-                            <p class="exp-duration">1 yr 1 mo</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Coordinator Role -->
-                    <div style="margin-left: 1rem; margin-top: 0.8rem;">
-                        <h4 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.3rem;">Coordinator</h4>
-                        <p class="exp-date">May 2025 - Present · 6 mos</p>
-                    </div>
-                    
-                    <!-- Core Committee Member Role -->
-                    <div style="margin-left: 1rem; margin-top: 0.8rem;">
-                        <h4 style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.3rem;">Core Committee Member</h4>
-                        <p class="exp-date">Oct 2024 - May 2025 · 8 mos</p>
-                    </div>
-                </div>
-
-                <!-- Experience 3 -->
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3 class="exp-title">Summer Research Intern</h3>
-                            <p class="exp-org">MuSiC@IISERB: MUlti-agent SImulation & Control Lab · Internship</p>
-                            <p class="exp-duration">May 2025 - Jul 2025 · 3 mos</p>
-                        </div>
-                    </div>
-                    <p class="exp-description">
-                        <ul class="exp-description">
-                                <li>Implemented Vision Language Models for segmentation tasks. </li>
-                              <!--  <li>Utilized Coco-stuff dataset for training the CAT-Seg(Cost Aggregation for Open-Vocabulary Semantic Segmentationf) Model with Siglip-2 encoder for segmentation through Vision Language Model  </li>
-                                <li>Literature review of most recent A* conference papers in Open Vocabulary Segmentation</li> -->
-                            </ul>
-                    </p>
-                </div>
-
-                <!-- Experience 4 -->
-                <div class="experience-item">
-                    <div class="exp-header">
-                        <div>
-                            <h3 class="exp-title">Core Committee Member | Media Lead</h3>
-                            <p class="exp-org">Computing and Networking Council | IISER Bhopal</p>
-                            <p class="exp-duration">Sep 2024 - Feb 2025 · 6 mos</p>
-                        </div>
-                    </div>
-                    <p class="exp-description">
-                        Bhopal, Madhya Pradesh, India
-                    </p>
-                </div>
+                <p class="entry-org">Multi-Agent Simulation &amp; Control Lab, IISER Bhopal</p>
+                <ul>
+                    <li>Trained open-vocabulary segmentation models (ZegCLIP, ZegFormer, CAT-Seg) and adapted CAT-Seg to a SigLIP backbone on COCO-Stuff.</li>
+                </ul>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section class="cv-section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Technical Skills</h2>
-            </div>
-
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Python</span>
-                        <span class="skill-item">C++</span>
-                        <span class="skill-item">JavaScript</span>
-                        <span class="skill-item">SQL</span>
-                        <span class="skill-item">Bash</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><i class="fas fa-brain"></i> ML/DL Frameworks</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">PyTorch</span>
-                        <span class="skill-item">TensorFlow</span>
-                        <span class="skill-item">Hugging Face</span>
-                        <span class="skill-item">OpenCV</span>
-                        <span class="skill-item">Scikit-learn</span>
-                        <span class="skill-item">Keras</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><i class="fas fa-eye"></i> Computer Vision</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Vision Transformers</span>
-                        <span class="skill-item">Segmentation</span>
-                        <span class="skill-item">Object Detection</span>
-                        <span class="skill-item">Image Processing</span>
-                        <span class="skill-item">VLMs</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><i class="fas fa-robot"></i> AI/ML Techniques</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Transformers</span>
-                        <span class="skill-item">LLMs</span>
-                        <span class="skill-item">LoRA</span>
-                        <span class="skill-item">Quantization</span>
-                        <span class="skill-item">Transfer Learning</span>
-                        <span class="skill-item">Fine-tuning</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">Git</span>
-                        <span class="skill-item">Docker</span>
-                        <span class="skill-item">Linux</span>
-                        <span class="skill-item">Jupyter</span>
-                        <span class="skill-item">VS Code</span>
-                        <span class="skill-item">Raspberry Pi</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3><i class="fas fa-database"></i> Data & Cloud</h3>
-                    <div class="skill-list">
-                        <span class="skill-item">NumPy</span>
-                        <span class="skill-item">Pandas</span>
-                        <span class="skill-item">Matplotlib</span>
-                        <span class="skill-item">Google Colab</span>
-                        <span class="skill-item">Kaggle</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <!-- Skills -->
+        <section class="home-section">
+            <h2 class="section-title">Technical Skills</h2>
+            <dl class="skills">
+                <dt>Languages</dt>
+                <dd>Python, C/C++, JavaScript, SQL, Bash, LaTeX</dd>
+                <dt>Deep learning</dt>
+                <dd>PyTorch, Hugging Face (Transformers, Diffusers, PEFT), timm, Detectron2</dd>
+                <dt>Vision &amp; 3D</dt>
+                <dd>OpenCV, VGGT, Blender, Infinigen</dd>
+                <dt>Infrastructure</dt>
+                <dd>Git, Docker, Linux, SLURM, CUDA, WandB, multi-GPU training (DDP / FSDP)</dd>
+            </dl>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 Pranay Meshram. All rights reserved.</p>
+                <p>&copy; 2026 Pranay Meshram. All rights reserved.</p>
                 <div class="footer-meta" style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
-                    <p>Last updated: November 2025</p>
+                    <p>Last updated: December 2026</p>
                 </div>
             </div>
         </div>

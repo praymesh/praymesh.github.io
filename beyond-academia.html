@@ -4,155 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beyond Academia - Pranay</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .beyond-hero {
-            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
-            padding: 7rem 0 1.5rem;
-            text-align: center;
-            color: var(--text-primary);
+            padding: 8rem 0 1rem;
         }
 
         .beyond-hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
-            margin-bottom: 0.8rem;
-            letter-spacing: -0.04em;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.03em;
         }
 
         .beyond-hero p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto;
+            max-width: 700px;
             color: var(--text-secondary);
+            font-size: 1.05rem;
             line-height: 1.6;
         }
 
-        .passion-section {
+        .beyond-section {
             padding: 2rem 0;
         }
 
-        .passion-intro {
-            max-width: 800px;
-            margin: 0 auto 3rem;
-            text-align: center;
-        }
-
-        .passion-intro p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-        .passions-grid {
+        .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
         }
 
-        .passion-card {
-            background-color: var(--card-bg);
-            border-radius: var(--radius-md);
-            padding: 2.5rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--glass-border);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            text-align: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .passion-card:hover {
-            transform: translateY(-10px) rotate(1deg) scale(1.02);
-            border-color: var(--text-primary);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .passion-photo-placeholder {
-            width: 100%;
-            height: 180px;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--accent-color) 0%, #7c3aed 100%);
+        .simple-card {
+            padding: 1.2rem;
+            border: 1px solid var(--border-color);
             border-radius: 10px;
+            transition: border-color 0.2s ease;
+        }
+
+        .simple-card:hover {
+            border-color: var(--text-secondary);
+        }
+
+        .simple-card h3 {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 3.5rem;
-            color: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-            position: relative;
-            overflow: hidden;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
         }
 
-        .passion-photo-placeholder::after {
-            content: 'Photo Coming Soon';
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background: rgba(0, 0, 0, 0.6);
-            color: #ffffff;
-            padding: 0.3rem 0.7rem;
-            border-radius: 5px;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-
-        .passion-card h3 {
-            font-size: 1.3rem;
-            color: var(--text-primary);
-            margin-bottom: 0.6rem;
-            font-weight: 700;
-        }
-
-        .passion-card p {
+        .simple-card h3 i {
             color: var(--text-secondary);
-            line-height: 1.5;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-
-        .passion-link {
-            display: inline-block;
-            padding: 0.6rem 1.5rem;
-            background-color: var(--accent-color);
-            color: var(--accent-text);
-            text-decoration: none;
-            border-radius: 18px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            font-size: 0.9rem;
-        }
-
-        .passion-link:hover {
-            background-color: var(--accent-hover);
-            transform: scale(1.05);
-        }
-
-        /* YouTube Section */
-        .youtube-section {
-            background-color: var(--bg-secondary);
-            padding: 2rem 0;
-        }
-
-        .youtube-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .youtube-header h2 {
-            font-size: 1.7rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 0.6rem;
-        }
-
-        .youtube-header p {
             font-size: 0.95rem;
+        }
+
+        .simple-card p {
             color: var(--text-secondary);
-            max-width: 700px;
-            margin: 0 auto;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .simple-card p.card-date {
+            margin-top: 0.4rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
         }
 
         .youtube-content {
@@ -162,316 +79,36 @@
             align-items: center;
         }
 
-        .youtube-description {
-            background-color: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-        }
-
-        .youtube-description h3 {
-            font-size: 1.3rem;
-            color: var(--text-primary);
+        .youtube-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
             margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
         }
 
-        .youtube-description h3 i {
-            color: #ff0000;
-        }
-
-        .youtube-description p {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 0.7rem;
-            font-size: 0.9rem;
-        }
-
-        .youtube-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.7rem;
-            margin: 1.2rem 0;
-        }
-
-        .yt-stat {
-            text-align: center;
-            padding: 0.7rem;
-            background-color: var(--bg-accent);
-            border-radius: 7px;
-        }
-
-        .yt-stat-number {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--accent-color);
-        }
-
-        .yt-stat-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-        }
-
-        .youtube-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.75rem 1.7rem;
-            background-color: #ff0000;
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 22px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            margin-top: 0.7rem;
-        }
-
-        .youtube-cta:hover {
-            background-color: #cc0000;
-            transform: scale(1.05);
-        }
-
-        .youtube-videos {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-        }
-
-        .video-card {
-            background-color: var(--card-bg);
-            border-radius: 8px;
+        .youtube-player {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
         }
 
-        .video-card:hover {
-            transform: scale(1.02);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .video-thumbnail {
+        .youtube-player iframe {
+            display: block;
             width: 100%;
-            height: 130px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            font-size: 2.2rem;
-            position: relative;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border: 0;
         }
 
-        .video-thumbnail::after {
-            content: '▶';
-            position: absolute;
-            font-size: 3rem;
-            opacity: 0.7;
-        }
-
-        .video-info {
-            padding: 1.2rem;
-        }
-
-        .video-info h4 {
-            font-size: 1rem;
-            color: var(--text-primary);
-            margin-bottom: 0.4rem;
-        }
-
-        .video-info p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* Other Interests */
-        .interests-mosaic {
-            padding: 3rem 0;
-        }
-
-        .mosaic-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .mosaic-card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-        }
-
-        .mosaic-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .mosaic-card i {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, var(--accent-color) 0%, #7c3aed 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.8rem;
-        }
-
-        .mosaic-card h4 {
-            font-size: 1.2rem;
-            color: var(--text-primary);
-            margin-bottom: 0.7rem;
-        }
-
-        .mosaic-card p {
+        .connect p {
+            max-width: 700px;
             color: var(--text-secondary);
             line-height: 1.6;
-            font-size: 0.9rem;
+            margin-bottom: 1rem;
         }
 
         @media (max-width: 768px) {
-            .beyond-hero {
-                padding-top: 8rem;
-            }
-
-            .beyond-hero h1 {
-                font-size: 2rem;
-            }
-
-            .beyond-hero p {
-                font-size: 1rem;
-                padding: 0 1rem;
-            }
-
-            .passion-intro p {
-                font-size: 1rem;
-            }
-
-            .passions-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .passion-card {
-                padding: 2rem;
-            }
-
-            .passion-card:hover {
-                transform: translateY(-10px) rotate(0deg);
-            }
-
-            .passion-icon {
-                width: 80px;
-                height: 80px;
-                font-size: 2.5rem;
-            }
-
-            .passion-card h3 {
-                font-size: 1.5rem;
-            }
-
             .youtube-content {
                 grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .youtube-header h2 {
-                font-size: 2rem;
-            }
-
-            .youtube-header p {
-                font-size: 1rem;
-                padding: 0 1rem;
-            }
-
-            .youtube-description {
-                padding: 2rem;
-            }
-
-            .youtube-description h3 {
-                font-size: 1.5rem;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .youtube-stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 0.5rem;
-            }
-
-            .yt-stat {
-                padding: 0.8rem;
-            }
-
-            .yt-stat-number {
-                font-size: 1.5rem;
-            }
-
-            .yt-stat-label {
-                font-size: 0.75rem;
-            }
-
-            .youtube-cta {
-                width: 100%;
-                justify-content: center;
-                padding: 1rem 1.5rem;
-                font-size: 1rem;
-            }
-
-            .mosaic-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .mosaic-card {
-                padding: 2rem;
-            }
-
-            .mosaic-card i {
-                font-size: 2.5rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .beyond-hero {
-                padding: 8rem 0 3rem;
-            }
-
-            .beyond-hero h1 {
-                font-size: 1.75rem;
-            }
-
-            .passion-section,
-            .youtube-section,
-            .interests-mosaic {
-                padding: 3rem 0;
-            }
-
-            .passion-card,
-            .youtube-description,
-            .mosaic-card {
-                padding: 1.5rem;
-            }
-
-            .youtube-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .video-thumbnail {
-                height: 150px;
-            }
-
-            .youtube-cta {
-                padding: 0.8rem 1.2rem;
-                font-size: 0.95rem;
             }
         }
     </style>
@@ -501,151 +138,69 @@
     <section class="beyond-hero">
         <div class="container">
             <h1>Beyond Academia</h1>
-            <p>Exploring creativity through content creation, video editing, and mentoring the next generation.</p>
+            <p>Campus leadership and content creation outside of research.</p>
         </div>
     </section>
 
-    <!-- Passions Section -->
-    <section class="passion-section">
+    <!-- Leadership -->
+    <section class="beyond-section">
         <div class="container">
-            <div class="passions-grid">
-                <div class="passion-card">
-                    <div class="passion-photo-placeholder">
-                        <i class="fab fa-youtube"></i>
-                    </div>
-                    <h3>Content Creation</h3>
-                    <p>Educational content on YouTube about tech and research.</p>
-                    <a href="#youtube-section" class="passion-link">My Channel</a>
-                </div>
-
-                <div class="passion-card">
-                    <div class="passion-photo-placeholder">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <h3>Video Editing</h3>
-                    <p>Creating engaging visual stories and editing projects.</p>
-                    <a href="#" class="passion-link">Portfolio</a>
-                </div>
-
-                <div class="passion-card">
-                    <div class="passion-photo-placeholder">
-                        <i class="fas fa-camera"></i>
-                    </div>
-                    <h3>Photography</h3>
-                    <p>Capturing moments and exploring creative photography.</p>
-                    <a href="#" class="passion-link">Gallery</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- YouTube Section -->
-    <section class="youtube-section" id="youtube-section">
-        <div class="container">
-            <div class="youtube-header">
-                <h2>My YouTube Channel</h2>
-            </div>
-
-            <div class="youtube-content">
-                <div class="youtube-description">
-                    <h3><i class="fab fa-youtube"></i> @PrayMesh</h3>
+            <h2 class="section-title">Leadership</h2>
+            <div class="card-grid">
+                <div class="simple-card">
+                    <h3><i class="fas fa-microchip"></i> Advisor &amp; Coordinator</h3>
                     <p>
-                        Creating tech and research content. I have stopped uploading, will start soon with new content.
+                        <a href="https://eecsclub-iiserb.vercel.app/" target="_blank" rel="noopener">Electrical Engineering &amp; Computer Science (EECS) Club</a>,
+                        IISER Bhopal
                     </p>
+                    <p class="card-date">2024 – Present</p>
+                </div>
 
-                    <a href="https://www.youtube.com/@praymesh" target="_blank" class="youtube-cta">
-                        <i class="fab fa-youtube"></i>
-                        Subscribe
+                <div class="simple-card">
+                    <h3><i class="fas fa-photo-video"></i> Media Lead</h3>
+                    <p>
+                        <a href="https://www.linkedin.com/company/cnc-iiser-bhopal/" target="_blank" rel="noopener">Computer and Networking Council</a>,
+                        IISER Bhopal
+                    </p>
+                    <p class="card-date">2024 – 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Creation -->
+    <section class="beyond-section" id="youtube-section">
+        <div class="container">
+            <h2 class="section-title">Content Creation</h2>
+            <div class="youtube-content">
+                <div>
+                    <p>
+                        On my YouTube channel, <strong>@PrayMesh</strong>, I make educational videos about
+                        tech and research. Uploads are paused for now; new videos are coming soon.
+                    </p>
+                    <a href="https://www.youtube.com/@praymesh" target="_blank" class="btn btn-secondary">
+                        <i class="fab fa-youtube"></i> Subscribe
                     </a>
                 </div>
 
-                <div class="youtube-videos" style="display: block;">
-                    <div class="video-card" style="border: none; box-shadow: none; background: transparent;">
-                        <div class="youtube-player-wrapper" style="border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color);">
-                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/bbsv3MCzZqg" title="LIFE at IISER BHOPAL" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display: block;"></iframe>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Other Interests -->
-    <section class="interests-mosaic">
-        <div class="container">
-            <h2 class="section-title">Other Passions & Hobbies</h2>
-            
-            <div class="mosaic-grid">
-                <div class="mosaic-card">
-                    <i class="fas fa-book-open"></i>
-                    <h4>Science Communication</h4>
-                    <p>
-                        Writing articles and creating content that makes research accessible to 
-                        broader audiences, fostering public engagement with science.
-                    </p>
-                </div>
-
-                <div class="mosaic-card">
-                    <i class="fas fa-podcast"></i>
-                    <h4>Podcasting</h4>
-                    <p>
-                        Hosting conversations with fellow researchers and thought leaders, exploring 
-                        ideas that shape our understanding of the world.
-                    </p>
-                </div>
-
-                <div class="mosaic-card">
-                    <i class="fas fa-chalkboard-teacher"></i>
-                    <h4>Teaching & Mentorship</h4>
-                    <p>
-                        Passionate about guiding students and early-career researchers, helping them 
-                        develop skills and navigate their academic journeys.
-                    </p>
-                </div>
-
-                <div class="mosaic-card">
-                    <i class="fas fa-running"></i>
-                    <h4>Fitness & Wellness</h4>
-                    <p>
-                        Maintaining physical and mental health through regular exercise, mindfulness, 
-                        and outdoor activities—essential for sustainable productivity.
-                    </p>
-                </div>
-
-                <div class="mosaic-card">
-                    <i class="fas fa-music"></i>
-                    <h4>Music</h4>
-                    <p>
-                        Finding inspiration and relaxation in music, whether listening, playing, or 
-                        exploring how sound shapes human experience.
-                    </p>
-                </div>
-
-                <div class="mosaic-card">
-                    <i class="fas fa-globe"></i>
-                    <h4>Travel & Culture</h4>
-                    <p>
-                        Exploring different cultures and perspectives through travel, enriching both 
-                        personal worldview and collaborative research opportunities.
-                    </p>
+                <div class="youtube-player">
+                    <iframe src="https://www.youtube.com/embed/bbsv3MCzZqg" title="LIFE at IISER BHOPAL" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Call to Action -->
-    <section class="passion-section" style="padding-top: 0;">
+    <section class="beyond-section connect">
         <div class="container">
-            <div class="passion-intro">
-                <h2 style="font-size: 2rem; margin-bottom: 1rem;">Let's Connect!</h2>
-                <p>
-                    Whether you're interested in collaborating on research, discussing ideas, or just 
-                    want to chat about YouTube, video editing, or any shared interests—I'd love to hear from you!
-                </p>
-                <a href="mailto:iampranaymeshram@gmail.com" class="passion-link" style="font-size: 1.1rem; padding: 1rem 2.5rem;">
-                    <i class="fas fa-envelope"></i> Get in Touch
-                </a>
-            </div>
+            <h2 class="section-title">Let's Connect</h2>
+            <p>
+                Whether you're interested in collaborating on research, discussing ideas, or just
+                want to chat about YouTube or any shared interests—I'd love to hear from you!
+            </p>
+            <a href="mailto:iampranaymeshram@gmail.com" class="btn btn-primary">
+                <i class="fas fa-envelope"></i> Get in Touch
+            </a>
         </div>
     </section>
 
@@ -653,9 +208,9 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 Pranay Meshram. All rights reserved.</p>
+                <p>&copy; 2026 Pranay Meshram. All rights reserved.</p>
                 <div class="footer-meta" style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
-                    <p>Last updated: November 2025</p>
+                    <p>Last updated: December 2026</p>
                 </div>
             </div>
         </div>
