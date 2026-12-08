@@ -21,9 +21,9 @@
         theme = localStorage.getItem('theme');
     } catch (e) {}
 
+    // First visit (or nothing saved): start in the funky theme
     if (!barColors[theme]) {
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        theme = prefersLight ? 'light' : 'dark';
+        theme = 'funky';
     }
 
     window.applyTheme(theme);

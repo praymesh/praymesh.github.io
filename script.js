@@ -21,22 +21,6 @@ function setTheme(theme) {
     updateThemeIcon(theme);
 }
 
-function savedTheme() {
-    try {
-        return localStorage.getItem('theme');
-    } catch (e) {
-        return null;
-    }
-}
-
-// Follow system theme changes until the visitor picks a theme themselves
-if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-        if (savedTheme()) return;
-        setTheme(e.matches ? 'light' : 'dark');
-    });
-}
-
 // Theme toggle event listener
 themeToggle.addEventListener('click', () => {
     const newTheme = nextTheme(htmlElement.getAttribute('data-theme'));
